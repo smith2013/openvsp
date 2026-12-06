@@ -1,7 +1,6 @@
 # OpenVSP MultiPort 0.9.0 — Windows 10/11 개발 패키지
 
-OpenVSP는 여러 가상 COM 포트를 TCP로 브리지하는 프로토타입입니다(솔내 시스템
-ezVSP와 유사). 단일 OpenVSP.sys KMDF 드라이버가 **버스 드라이버 역할**과
+OpenVSP는 여러 가상 COM 포트를 TCP로 브리지하는 프로토타입입니다. 단일 OpenVSP.sys KMDF 드라이버가 **버스 드라이버 역할**과
 **포트(펑션) 드라이버 역할**을 동시에 수행하여, 관리 IOCTL로 가상 COM 포트를
 동적으로 생성/삭제합니다. Java 21+ 서비스는 제어 장치(`\\.\OpenVSPControl`)를
 열어 각 COM 포트를 개별 TCP 엔드포인트(CLIENT/SERVER)에 연결하고, 웹 관리
@@ -14,7 +13,7 @@ UI(`http://localhost:8080/`)에서 포트를 관리할 수 있습니다.
   COM 포트를 동적으로 생성/삭제합니다.
 - Java 서비스는 포트별 `TcpBridge`를 `PortManager`로 관리하고, JDK 내장
   `HttpServer`로 REST API와 웹 UI를 제공합니다.
-- 웹 UI에서 `http://localhost:8080/` 접속 후 포트 추가/삭제가 가능합니다.
+- 웹 UI에서 `http://localhost:9191/` 접속 후 포트 추가/삭제가 가능합니다.
 - 자세한 설계는 [`docs/MULTI-PORT-ARCHITECTURE.md`](docs/MULTI-PORT-ARCHITECTURE.md)와
   [`plans/multi-port-management-plan.md`](plans/multi-port-management-plan.md)를,
   검증 절차는 [`tests/TEST-PLAN-0.9.md`](tests/TEST-PLAN-0.9.md)를 참고하세요.
@@ -43,7 +42,7 @@ Java 서비스는 실행 가능한 fat jar로 빌드됩니다. 다만 아직 엔
 mvn -DskipTests package
 ```
 
-`target/openvsp-single-port-0.9.0.jar`가 생성됩니다.
+`target/openvsp-0.9.0.jar`가 생성됩니다.
 
 ## KMDF 드라이버 빌드
 
@@ -109,7 +108,7 @@ jar**로 실행해야 합니다.
 mvn -DskipTests package
 ```
 
-`target\openvsp-single-port-0.9.0.jar`가 생성됩니다.
+`target\openvsp-0.9.0.jar`가 생성됩니다.
 
 ### 2) 브리지 서비스 실행
 
@@ -125,7 +124,7 @@ powershell -ExecutionPolicy Bypass -File scripts\run-service.ps1
 이 스크립트는 `java.exe`를 PATH 또는 `JAVA_HOME`에서 찾아 다음 명령을 실행합니다.
 
 ```powershell
-java --enable-native-access=ALL-UNNAMED -jar target\openvsp-single-port-0.9.0.jar config\openvsp.json
+java --enable-native-access=ALL-UNNAMED -jar target\openvsp-0.9.0.jar config\openvsp.json
 ```
 
 `--enable-native-access=ALL-UNNAMED`는 JNA의 네이티브 접근 경고를 방지하기 위한
