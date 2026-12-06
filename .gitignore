@@ -1,0 +1,31 @@
+# ---- Java / Maven ----
+target/
+*.class
+
+# ---- Node / Vue ----
+web/node_modules/
+web/dist/
+web/*.tsbuildinfo
+
+# ---- KMDF 드라이버 빌드 산출물 ----
+driver/bin/
+driver/obj/
+driver/staging/
+
+# ---- 배포 산출물 ----
+openvsp-deploy/
+
+# ---- 로그 / 임시 / 백업 ----
+*.log
+*.pdb
+*.ilk
+*.idb
+config/openvsp.json.bak
+tools/diag-state.txt
+
+# ---- IDE / OS ----
+.vscode/
+.idea/
+*.iml
+Thumbs.db
+.DS_Store

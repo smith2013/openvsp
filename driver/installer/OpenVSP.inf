@@ -1,0 +1,72 @@
+; OpenVSP root-enumerated virtual serial BUS enumerator - development INF
+; Replace provider, catalog, and binary signing details before distribution.
+;
+; This package installs a single service (OpenVSP.sys) that acts as the
+; software bus enumerator (Root\OPENVSPBUS). The dynamically-created child COM
+; PDOs (Root\OPENVSPPORT) are installed by the separate Class=Ports package
+; OpenVSPPort.inf, because a single INF can only declare one Class and the child
+; must be Class=Ports so the Ports class installer (msports) assigns its COM name.
+[Version]
+Signature="$WINDOWS NT$"
+Class=System
+ClassGuid={4D36E97D-E325-11CE-BFC1-08002BE10318}
+Provider=%OpenVSPProvider%
+DriverVer=12/05/2026,0.9.0.0
+CatalogFile=OpenVSP.cat
+PnpLockdown=1
+
+[Manufacturer]
+%OpenVSPProvider%=OpenVSPModels,NTamd64.10.0
+
+[OpenVSPModels.NTamd64.10.0]
+%OpenVSPBusDesc%=OpenVSPBus_Install,Root\OPENVSPBUS
+
+; ---------------------------------------------------------------------------
+; Bus enumerator node. The bus FDO is created when the service is started for
+; Root\OPENVSPBUS; it then produces dynamic Root\OPENVSPPORT child PDOs.
+; ---------------------------------------------------------------------------
+[OpenVSPBus_Install.NT]
+CopyFiles=OpenVSP_DriverCopy
+
+[OpenVSPBus_Install.NT.Services]
+AddService=OpenVSP,0x00000002,OpenVSP_Service
+
+[OpenVSPBus_Install.NT.HW]
+AddReg=OpenVSP_BusSettings
+
+[OpenVSP_BusSettings]
+HKR,,Security,,"D:P(A;;GA;;;SY)(A;;GA;;;BA)"
+
+[OpenVSPBus_Install.NT.Wdf]
+KmdfService=OpenVSP,OpenVSP_WdfSection
+
+; ---------------------------------------------------------------------------
+; Shared service + driver copy sections.
+; ---------------------------------------------------------------------------
+[OpenVSP_DriverCopy]
+OpenVSP.sys
+
+[DestinationDirs]
+DefaultDestDir=12
+
+[OpenVSP_Service]
+DisplayName=%OpenVSPServiceDesc%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\OpenVSP.sys
+
+[OpenVSP_WdfSection]
+KmdfLibraryVersion=$KMDFVERSION$
+
+[SourceDisksNames]
+1=%OpenVSPDisk%,,,
+
+[SourceDisksFiles]
+OpenVSP.sys=1
+
+[Strings]
+OpenVSPProvider="OpenVSP Project"
+OpenVSPBusDesc="OpenVSP Virtual Serial Bus Enumerator"
+OpenVSPServiceDesc="OpenVSP Virtual Serial Driver"
+OpenVSPDisk="OpenVSP Driver Installation Media"

@@ -1,0 +1,49 @@
+{
+  "driver" : {
+    "devicePath" : "\\\\.\\OpenVSPControl",
+    "ioctlReadBufferBytes" : 4096,
+    "ioctlWriteChunkBytes" : 4096
+  },
+  "http" : {
+    "port" : 9191
+  },
+  "ports" : [ {
+    "id" : "vport:dec12a9b-4f77-4c6c-90c4-5dfd81692f98",
+    "type" : "VIRTUAL",
+    "comName" : null,
+    "serial" : {
+      "baudRate" : 9600,
+      "dataBits" : 8,
+      "stopBits" : 1,
+      "parity" : "NONE",
+      "flowControl" : "NONE"
+    },
+    "tcp" : {
+      "mode" : "SERVER",
+      "host" : "127.0.0.1",
+      "port" : 9100,
+      "connectTimeoutMillis" : 5000,
+      "reconnectMillis" : 3000,
+      "socketBufferBytes" : 65536
+    }
+  }, {
+    "id" : "com:COM3",
+    "type" : "REAL",
+    "comName" : "COM3",
+    "serial" : {
+      "baudRate" : 9600,
+      "dataBits" : 8,
+      "stopBits" : 1,
+      "parity" : "NONE",
+      "flowControl" : "NONE"
+    },
+    "tcp" : {
+      "mode" : "SERVER",
+      "host" : "127.0.0.1",
+      "port" : 9101,
+      "connectTimeoutMillis" : 5000,
+      "reconnectMillis" : 3000,
+      "socketBufferBytes" : 65536
+    }
+  } ]
+}

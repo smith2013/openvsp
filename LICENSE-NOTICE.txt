@@ -1,0 +1,5 @@
+OpenVSP Single Port 스캐폴드: 이 패키지의 원본 통합 및 Java 코드는 평가 및 개발 목적으로 제공됩니다.
+
+Microsoft VirtualSerial2 소스는 이 아카이브에 번들되지 않습니다. Microsoft의 Windows-driver-samples 저장소에서 이를 통합하는 경우, 해당 Microsoft 저작권 고지와 MS-PL 라이선스 텍스트를 보존해야 합니다. 재배포 전에 전체 업스트림 라이선스를 검토하십시오.
+
+서드파티 Java 의존성은 각자의 라이선스를 유지합니다. Maven Central/프로젝트 메타데이터를 참조하십시오.
